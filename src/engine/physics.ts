@@ -125,6 +125,9 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
       case 'attn_difftpa':
         // Olala DiffTPA rank-4 factorized Tensor-Product KV cache (signal + noise low-rank factors -> ~15.3 KiB on 7-8 layers)
         return Math.max(768, Math.round(2 * 4 * (H * 1.5 + dHead * 1.65) * 2));
+      case 'attn_msa2':
+        // MiniMax M4 MSA2: Shared-KV MQA (1 KV head = 2*dHead*2 B) + 4:1 pooled sparse indexer keys (+64 B) => 576 B/layer × 68 = 38.25 KiB exact!
+        return (2 * 1 * dHead + 32) * 2;
       case 'attn_mla':
       case 'attn_mla_dsa':
       case 'attn_mla_dsa_loop':
@@ -339,6 +342,9 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
       } else if (config.attention === 'attn_difftpa') {
         // Signal + noise Q projections + rank-4 factorized KV + output gate
         attentionTotal += 3.2 * d * d;
+      } else if (config.attention === 'attn_msa2') {
+        // Shared-KV MQA (W_Q, W_O, single shared K/V) + lightweight 4:1 pooled block indexer
+        attentionTotal += 2.15 * d * d + 2 * d * dHead;
       } else if (
         config.attention === 'attn_mla' ||
         config.attention === 'attn_mla_dsa' ||
@@ -450,11 +456,13 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
   const matmulFlops = 2 * activeNonEmbed * effectivePassRatio;
   const attnLayersCount = primaryCount + swaCount;
   const effAttnSpan =
-    config.attention === 'attn_mla_dsa' ||
-    config.attention === 'attn_mla_dsa_loop' ||
-    config.attention === 'attn_gated_mla' ||
-    config.attention === 'attn_csa_hca'
-      ? Math.min(dims.contextLength, 4096) // sparse top-k blocks
+    config.attention === 'attn_msa2'
+      ? Math.min(dims.contextLength, 2048) // 128 blocks × 16 tokens
+      : config.attention === 'attn_mla_dsa' ||
+          config.attention === 'attn_mla_dsa_loop' ||
+          config.attention === 'attn_gated_mla' ||
+          config.attention === 'attn_csa_hca'
+        ? Math.min(dims.contextLength, 4096) // sparse top-k blocks
       : config.hybrid === 'hyb_swa'
         ? (primaryCount * dims.contextLength + swaCount * Math.min(dims.contextLength, dims.swaWindow)) /
           Math.max(1, attnLayersCount)
@@ -687,6 +695,8 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
           ? `Pass 1 caches compressed MLA c_KV (${dims.mlaKvLoraRank}d) + 21 IndexShare histories; Pass 2 reuses both + adds local SWA(${formatContext(dims.swaWindow)}) KV`
           : config.attention === 'attn_difftpa'
             ? `Differential signal−λ·noise attention over rank-4 factorized Tensor-Product KV cache (${formatKiB(kvKiBPerTokenBf16)}/tok)`
+            : config.attention === 'attn_msa2'
+              ? `4× key-pooled MSA2 indexer routes to 128×16 sparse blocks over shared-KV MQA (${formatKiB(kvKiBPerTokenBf16)}/tok)`
             : config.attention === 'attn_mla' ||
                 config.attention === 'attn_mla_dsa' ||
                 config.attention === 'attn_gated_mla' ||

@@ -68,8 +68,8 @@ export function matchGalleryModels(
     }
 
     // 2. Decoder family structural match
-    const modelIsMoE = /moe/i.test(model.decoderType);
-    const modelIsHybrid = /hybrid/i.test(model.decoderType);
+    const modelIsMoE = /moe|sparse/i.test(model.decoderType) || modelConcepts.has('moe');
+    const modelIsHybrid = /hybrid/i.test(model.decoderType) || modelConcepts.has('hybrid_attention');
     const modelIsRecurrent = /recurrent/i.test(model.decoderType);
     const modelIsLoop = /loop/i.test(model.decoderType) || modelConcepts.has('looped_depth_sharing');
 
@@ -85,9 +85,10 @@ export function matchGalleryModels(
     let attnBonus = 0;
     if (config.attention === 'attn_mla_dsa_loop' && /second pass|indexshare|cross-loop/.test(attnStr) && modelConcepts.has('looped_depth_sharing')) attnBonus = 0.18;
     else if (config.attention === 'attn_mla_dsa_loop' && /mla|sparse attention/.test(attnStr)) attnBonus = 0.08;
-    else if (config.attention === 'attn_gated_mla' && /gated mla|indexcache|longcat sparse/.test(attnStr)) attnBonus = 0.16;
+    else if (config.attention === 'attn_gated_mla' && /gated mla|gated multi-head latent|indexcache|longcat sparse/.test(attnStr)) attnBonus = 0.16;
     else if (config.attention === 'attn_gated_mla' && /\bmla\b/.test(attnStr)) attnBonus = 0.1;
     else if (config.attention === 'attn_difftpa' && /difftpa|differential tensor-product/.test(attnStr)) attnBonus = 0.22;
+    else if (config.attention === 'attn_msa2' && /msa2|minimax sparse attention 2/.test(attnStr)) attnBonus = 0.24;
     else if (config.attention === 'attn_mla' && /\bmla\b/.test(attnStr)) attnBonus = 0.12;
     else if (config.attention === 'attn_mla_dsa' && /sparse attention/.test(attnStr)) attnBonus = 0.15;
     else if (config.attention === 'attn_csa_hca' && /csa|hca/.test(attnStr)) attnBonus = 0.16;
@@ -101,6 +102,14 @@ export function matchGalleryModels(
     }
     if (config.hybrid === 'hyb_mamba3' && /mamba-3/.test(attnStr)) {
       familyBonus += 0.14;
+    } else if (config.hybrid === 'hyb_mamba2' && /mamba-2/.test(attnStr)) {
+      familyBonus += 0.08;
+    } else if (config.hybrid === 'hyb_deltanet' && /deltanet/.test(attnStr)) {
+      familyBonus += 0.08;
+    } else if (config.hybrid === 'hyb_kda' && /kimi delta|\bkda\b/.test(attnStr)) {
+      familyBonus += 0.08;
+    } else if (config.hybrid === 'hyb_swa' && /sliding-window/.test(attnStr)) {
+      familyBonus += 0.05;
     }
 
     // 4. KV-cache order-of-magnitude proximity bonus

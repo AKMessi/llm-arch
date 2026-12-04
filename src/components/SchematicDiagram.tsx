@@ -96,7 +96,7 @@ export const SchematicDiagram: React.FC<SchematicDiagramProps> = ({
   const nKv =
     config.attention === 'attn_mha'
       ? dims.nHeads
-      : config.attention === 'attn_mqa'
+      : config.attention === 'attn_mqa' || config.attention === 'attn_msa2'
         ? 1
         : dims.nKvHeads;
 
@@ -605,11 +605,13 @@ export const SchematicDiagram: React.FC<SchematicDiagramProps> = ({
               <text x="382" y="276" textAnchor="middle" fontSize="8.8" fontWeight="700" fill={cAttn}>
                 {config.attention === 'attn_difftpa'
                   ? 'DiffTPA r4'
-                  : isGatedAttn
-                    ? '⊙ σ(W_g)'
-                    : config.attention === 'attn_kv_sharing'
-                      ? 'KV-Share'
-                      : 'SDPA'}
+                  : config.attention === 'attn_msa2'
+                    ? 'MSA2 Pool'
+                    : isGatedAttn
+                      ? '⊙ σ(W_g)'
+                      : config.attention === 'attn_kv_sharing'
+                        ? 'KV-Share'
+                        : 'SDPA'}
               </text>
               <text x="382" y="290" textAnchor="middle" fontSize="8" fontFamily="'JetBrains Mono', monospace" fill={inkSec}>
                 → W_O

@@ -41,6 +41,84 @@ export const PRESET_BLUEPRINTS: PresetBlueprint[] = [
     },
   },
   {
+    id: 'minimax-m4',
+    name: 'MiniMax M4 (2.74T)',
+    company: 'MiniMax',
+    year: '2026',
+    tagline: '2.74T Sparse MoE (2.4% active) with MSA2 shared-KV MQA + 4× pooled sparse indexer — 38.25 KiB/tok across 68 layers!',
+    scaleBadge: '2.74T · 66B Act',
+    kvBadge: '38.25 KiB/tok',
+    galleryModelName: 'MiniMax M4 2.74T-A66B',
+    config: {
+      name: 'MiniMax M4 (MSA2 2.74T)',
+      tokenizer: 'tok_qwen_152k',
+      position: 'pos_yarn_rope',
+      norm: 'norm_rms_qknorm',
+      attention: 'attn_msa2',
+      hybrid: 'hyb_none',
+      ffn: 'ffn_moe_shared',
+      output: 'out_untied',
+      dims: {
+        dModel: 8192,
+        nLayers: 68,
+        nHeads: 64,
+        nKvHeads: 1,
+        dFf: 4352,
+        nExperts: 384,
+        activeExperts: 4,
+        nSharedExperts: 1,
+        densePrefixLayers: 4,
+        mlaKvLoraRank: 512,
+        mlaQkRopeDim: 64,
+        swaWindow: 4096,
+        hybridRatio: 3,
+        loopPasses: 1,
+        contextLength: 1048576,
+        batchSize: 1,
+        precision: 'fp8',
+      },
+    },
+  },
+  {
+    id: 'gigachat-4',
+    name: 'GigaChat 4 (708B MIT)',
+    company: 'Sber',
+    year: '2026',
+    tagline: 'MIT-licensed 3:1 Gated DeltaNet + Gated MLA/DSA fusion (48 DeltaNet + 16 MLA/DSA) with 22 KiB/tok KV at 1M context!',
+    scaleBadge: '708B · 41B Act',
+    kvBadge: '22 KiB/tok',
+    galleryModelName: 'GigaChat 4 708B-A41B',
+    config: {
+      name: 'GigaChat 4 (DeltaNet + MLA)',
+      tokenizer: 'tok_llama3_128k',
+      position: 'pos_yarn_rope',
+      norm: 'norm_pre_rms',
+      attention: 'attn_gated_mla',
+      hybrid: 'hyb_deltanet',
+      ffn: 'ffn_moe_shared',
+      output: 'out_mtp',
+      dims: {
+        dModel: 6144,
+        nLayers: 64,
+        nHeads: 64,
+        nKvHeads: 64,
+        dFf: 2304,
+        nExperts: 256,
+        activeExperts: 8,
+        nSharedExperts: 1,
+        densePrefixLayers: 3,
+        mlaKvLoraRank: 512,
+        mlaQkRopeDim: 64,
+        swaWindow: 4096,
+        hybridRatio: 3,
+        loopPasses: 1,
+        contextLength: 1048576,
+        batchSize: 1,
+        precision: 'fp8',
+      },
+    },
+  },
+  {
     id: 'glm-5-4',
     name: 'GLM-5.4 (Loop 750B)',
     company: 'Z.ai',
@@ -628,7 +706,7 @@ export const PRESET_BLUEPRINTS: PresetBlueprint[] = [
 ];
 
 /**
- * Intelligently maps ANY of the 132 real models from Sebastian Raschka's
+ * Intelligently maps ANY of the 140 real models from Sebastian Raschka's
  * LLM Architecture Gallery into a faithful playable ArchitectureConfig!
  */
 export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
@@ -681,13 +759,14 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
   else if (c.has('looped_depth_sharing') && c.has('gated_residuals')) norm = 'norm_gated_loop';
   else if (c.has('mhc') || /hyper-connection|ihc/i.test(attnText)) norm = 'norm_mhc';
   else if (c.has('attention_residuals') || c.has('gated_residuals')) norm = 'norm_attn_res';
-  else if (/gemma|domyn edge/i.test(model.name)) norm = 'norm_peri_gemma';
+  else if (/gemma|domyn edge|olmicro/i.test(model.name)) norm = 'norm_peri_gemma';
   else if (/olmo/i.test(model.name)) norm = 'norm_post_olmo';
   else if (c.has('qk_norm')) norm = 'norm_rms_qknorm';
 
   // 4. Primary Attention
   let attention = 'attn_gqa';
   if (c.has('csa_hca')) attention = 'attn_csa_hca';
+  else if (/msa2|minimax sparse attention 2/i.test(attnText)) attention = 'attn_msa2';
   else if (/difftpa|differential tensor-product/i.test(attnText)) attention = 'attn_difftpa';
   else if (c.has('mla') && c.has('deepseek_sparse_attention') && c.has('looped_depth_sharing')) {
     attention = 'attn_mla_dsa_loop';
@@ -719,6 +798,7 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
     hybrid = 'hyb_deltanet';
     const rMatch = attnText.match(/(\d+):1/);
     if (rMatch) hybridRatio = Math.min(7, Math.max(2, parseInt(rMatch[1], 10)));
+    else if (/four gated deltanet|24 gated deltanet \+ 6/i.test(attnText)) hybridRatio = 4;
   } else if (/liv convolution|shortconv plus/i.test(attnText)) {
     hybrid = 'hyb_shortconv';
     hybridRatio = 3;
@@ -772,17 +852,22 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
   else if (/gemma 3/i.test(model.name)) output = 'out_softcap';
   else if (/tied/i.test(model.highlight) || (model.totalParamsB ?? 10) <= 4) output = 'out_tied';
 
-  // Estimate layer count from layerMix string (sum of numbers before layer types)
+  // Estimate layer count from layerMix string (handling e.g. "2 sparse + 10 × (3 swa + 1 sparse)" and "68 MSA2; 4 dense + 64 MoE")
   let nLayers = 32;
-  const nums = model.layerMix.match(/\b(\d+)\b/g);
-  if (nums && nums.length > 0) {
-    const parsed = nums.map((x) => parseInt(x, 10)).filter((x) => x > 0 && x <= 140);
-    if (parsed.length === 1) nLayers = parsed[0];
-    else if (parsed.length >= 2) {
-      // Handle e.g. "45 sliding-window + 15 global" or "6 GQA + 23 Mamba-2 + 23 MoE"
-      if (/moe|ffn/i.test(model.layerMix) && parsed.length >= 3) {
-        nLayers = parsed[0] + parsed[1];
-      } else {
+  const repeatGroup = model.layerMix.match(/(\d+)\s+[^+×;]+\+\s*(\d+)\s*×\s*\(\s*(\d+)[^+]+\+\s*(\d+)/);
+  const semicolonHead = model.layerMix.match(/^(\d+)\s+[^;]+;/);
+  if (repeatGroup) {
+    nLayers =
+      parseInt(repeatGroup[1], 10) +
+      parseInt(repeatGroup[2], 10) * (parseInt(repeatGroup[3], 10) + parseInt(repeatGroup[4], 10));
+  } else if (semicolonHead) {
+    nLayers = parseInt(semicolonHead[1], 10);
+  } else {
+    const nums = model.layerMix.match(/\b(\d+)\b/g);
+    if (nums && nums.length > 0) {
+      const parsed = nums.map((x) => parseInt(x, 10)).filter((x) => x > 0 && x <= 140);
+      if (parsed.length === 1) nLayers = parsed[0];
+      else if (parsed.length >= 2) {
         nLayers = parsed[0] + parsed[1];
       }
     }

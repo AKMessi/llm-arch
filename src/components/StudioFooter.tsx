@@ -53,7 +53,7 @@ interface StudioFooterProps {
   galleryCount?: number;
 }
 
-export const StudioFooter: React.FC<StudioFooterProps> = ({ galleryCount = 132 }) => {
+export const StudioFooter: React.FC<StudioFooterProps> = ({ galleryCount = 140 }) => {
   return (
     <footer
       className="h-8 shrink-0 border-t px-3 flex items-center justify-between gap-3 select-none z-30"

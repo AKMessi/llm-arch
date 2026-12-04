@@ -508,7 +508,9 @@ export const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({
                     ? `${dims.nHeads} (1:1)`
                     : config.attention === 'attn_mqa'
                       ? '1 (MQA)'
-                      : `${dims.nKvHeads} (${Math.max(1, Math.round(dims.nHeads / dims.nKvHeads))}:1)`}
+                      : config.attention === 'attn_msa2'
+                        ? '1 (MSA2)'
+                        : `${dims.nKvHeads} (${Math.max(1, Math.round(dims.nHeads / dims.nKvHeads))}:1)`}
                 </span>
               </div>
               <input

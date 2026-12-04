@@ -407,6 +407,12 @@ export function classifyArchetype(
       subtitle: 'CSA/HCA extreme latent compression over 4-lane mHC residual rails.',
     };
   }
+  if (config.attention === 'attn_msa2') {
+    return {
+      title: 'The Pooled-Sparse Trillion Titan',
+      subtitle: 'Shared-KV MQA with 4× pooled MSA2 block routing over ultra-sparse MoE.',
+    };
+  }
   if (config.ffn === 'ffn_ngram_moe') {
     return {
       title: 'The Engram Trillion Titan',

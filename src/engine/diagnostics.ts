@@ -161,6 +161,15 @@ export function runArchitectureDiagnostics(
     });
   }
 
+  if (config.attention === 'attn_msa2' && physics.params.activeRatioPct <= 10) {
+    items.push({
+      id: 'syn-minimax-m4',
+      severity: 'synergy',
+      title: `MiniMax M4 Class Pooled-Sparse MQA (${physics.kvKiBPerTokenBf16.toFixed(1)} KiB/tok)`,
+      detail: `Shared-KV MQA + 4× pooled MSA2 sparse block routing keeps KV-cache ultra-lean even across ${dims.nLayers} layers while activating just ${physics.params.activeRatioPct.toFixed(1)}% of weights per token.`,
+    });
+  }
+
   if (config.attention === 'attn_difftpa' && (config.hybrid === 'hyb_mamba3' || config.hybrid === 'hyb_mamba2')) {
     items.push({
       id: 'syn-olala-difftpa',

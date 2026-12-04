@@ -50,7 +50,7 @@ export function generateHuggingFaceConfig(
     num_key_value_heads:
       config.attention === 'attn_mha'
         ? dims.nHeads
-        : config.attention === 'attn_mqa'
+        : config.attention === 'attn_mqa' || config.attention === 'attn_msa2'
           ? 1
           : dims.nKvHeads,
     head_dim: physics.dHead,
@@ -160,7 +160,7 @@ export function generatePyTorchCode(
   const nKv =
     config.attention === 'attn_mha'
       ? dims.nHeads
-      : config.attention === 'attn_mqa'
+      : config.attention === 'attn_mqa' || config.attention === 'attn_msa2'
         ? 1
         : dims.nKvHeads;
 

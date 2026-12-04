@@ -89,6 +89,7 @@ export const SimulationLab: React.FC<SimulationLabProps> = ({
     config.attention === 'attn_mla_dsa' ||
     config.attention === 'attn_mla_dsa_loop' ||
     config.attention === 'attn_gated_mla' ||
+    config.attention === 'attn_msa2' ||
     config.attention === 'attn_csa_hca';
   const isNoPe = config.position === 'pos_pure_nope';
   const isGatedAttn =

@@ -168,7 +168,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search GLM-5.4, LongCat-2.5, Inkling 2, Olala, DeepSeek, Qwen3.5, Gemma 4, MLA, Mamba-3…"
+                placeholder="Search MiniMax M4, Amazon Ergo, GigaChat 4, GLM-5.4, LongCat-2.5, Inkling 2, Olala, MLA…"
                 className="w-full pl-8 pr-3 py-1.5 rounded-md border text-[12px] focus:outline-none"
                 style={{
                   backgroundColor: 'var(--bg-panel)',
