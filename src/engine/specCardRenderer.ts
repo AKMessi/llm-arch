@@ -276,7 +276,7 @@ export function renderSpecCardCanvas(
         ? stageColors.attention
         : layer.mixerKind === 'swa'
           ? stageColors.hybrid
-          : layer.mixerKind === 'deltanet' || layer.mixerKind === 'kda'
+          : layer.mixerKind === 'deltanet' || layer.mixerKind === 'deltaproduct' || layer.mixerKind === 'kda'
             ? stageColors.position
             : stageColors.norm;
     ctx.fillStyle = mColor;
@@ -289,7 +289,7 @@ export function renderSpecCardCanvas(
   ctx.fillStyle = inkMuted;
   ctx.font = '500 11px "JetBrains Mono", monospace';
   ctx.fillText(
-    'Grounded in Sebastian Raschka’s LLM Architecture Gallery (140 Open-Weight Models · Apache 2.0)',
+    'Grounded in Sebastian Raschka’s LLM Architecture Gallery (146 Open-Weight Models · Apache 2.0)',
     60,
     632
   );

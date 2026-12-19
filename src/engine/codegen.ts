@@ -50,7 +50,9 @@ export function generateHuggingFaceConfig(
     num_key_value_heads:
       config.attention === 'attn_mha'
         ? dims.nHeads
-        : config.attention === 'attn_mqa' || config.attention === 'attn_msa2'
+        : config.attention === 'attn_mqa' ||
+            config.attention === 'attn_msa2' ||
+            config.attention === 'attn_sparse_mqa'
           ? 1
           : dims.nKvHeads,
     head_dim: physics.dHead,
@@ -137,7 +139,9 @@ export function generatePyTorchCode(
   const isLoopHybridKv = config.attention === 'attn_mla_dsa_loop';
   const isGatedMla = config.attention === 'attn_gated_mla';
   const isGatedAttn =
-    config.attention === 'attn_gated_gqa' || config.attention === 'attn_difftpa';
+    config.attention === 'attn_gated_gqa' ||
+    config.attention === 'attn_qsa' ||
+    config.attention === 'attn_difftpa';
   const isMoE =
     config.ffn === 'ffn_moe_sparse' ||
     config.ffn === 'ffn_moe_shared' ||
@@ -160,7 +164,9 @@ export function generatePyTorchCode(
   const nKv =
     config.attention === 'attn_mha'
       ? dims.nHeads
-      : config.attention === 'attn_mqa' || config.attention === 'attn_msa2'
+      : config.attention === 'attn_mqa' ||
+          config.attention === 'attn_msa2' ||
+          config.attention === 'attn_sparse_mqa'
         ? 1
         : dims.nKvHeads;
 

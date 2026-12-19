@@ -77,6 +77,7 @@ export const SchematicDiagram: React.FC<SchematicDiagramProps> = ({
   const isGatedAttn =
     config.attention === 'attn_gated_gqa' ||
     config.attention === 'attn_gated_mla' ||
+    config.attention === 'attn_qsa' ||
     config.attention === 'attn_difftpa';
   const isHybrid = config.hybrid !== 'hyb_none';
   const isPureRecurrent = config.hybrid === 'hyb_xlstm';
@@ -96,7 +97,9 @@ export const SchematicDiagram: React.FC<SchematicDiagramProps> = ({
   const nKv =
     config.attention === 'attn_mha'
       ? dims.nHeads
-      : config.attention === 'attn_mqa' || config.attention === 'attn_msa2'
+      : config.attention === 'attn_mqa' ||
+          config.attention === 'attn_msa2' ||
+          config.attention === 'attn_sparse_mqa'
         ? 1
         : dims.nKvHeads;
 
@@ -479,13 +482,15 @@ export const SchematicDiagram: React.FC<SchematicDiagramProps> = ({
               <text x="106" y="286" fontSize="8.3" fontFamily="'JetBrains Mono', monospace" fill={inkSec}>
                 {config.hybrid === 'hyb_swa'
                   ? `Local Window W=${formatContext(dims.swaWindow)}`
-                  : config.hybrid === 'hyb_mamba3'
-                    ? 'Mamba-3 Complex SSM'
-                    : config.hybrid === 'hyb_mamba2'
-                      ? 'State-Space Duality (O(1))'
-                      : config.hybrid === 'hyb_shortconv'
-                        ? 'Causal Conv1D + Gate'
-                        : 'Delta Rule + ShortConv'}
+                  : config.hybrid === 'hyb_deltaproduct'
+                    ? 'Householder DeltaProduct'
+                    : config.hybrid === 'hyb_mamba3'
+                      ? 'Mamba-3 Complex SSM'
+                      : config.hybrid === 'hyb_mamba2'
+                        ? 'State-Space Duality (O(1))'
+                        : config.hybrid === 'hyb_shortconv'
+                          ? 'Causal Conv1D + Gate'
+                          : 'Delta Rule + ShortConv'}
               </text>
               <rect x="106" y="296" width="136" height="19" rx="3" fill={isPaper ? 'rgba(217,119,6,0.12)' : 'rgba(251,191,36,0.16)'} />
               <text x="174" y="308.5" textAnchor="middle" fontSize="8" fontWeight="700" fontFamily="'JetBrains Mono', monospace" fill={cHyb}>
@@ -607,11 +612,15 @@ export const SchematicDiagram: React.FC<SchematicDiagramProps> = ({
                   ? 'DiffTPA r4'
                   : config.attention === 'attn_msa2'
                     ? 'MSA2 Pool'
-                    : isGatedAttn
-                      ? '⊙ σ(W_g)'
-                      : config.attention === 'attn_kv_sharing'
-                        ? 'KV-Share'
-                        : 'SDPA'}
+                    : config.attention === 'attn_sparse_mqa'
+                      ? 'DSA MQA'
+                      : config.attention === 'attn_qsa'
+                        ? 'QSA ⊙ σ'
+                        : isGatedAttn
+                          ? '⊙ σ(W_g)'
+                          : config.attention === 'attn_kv_sharing'
+                            ? 'KV-Share'
+                            : 'SDPA'}
               </text>
               <text x="382" y="290" textAnchor="middle" fontSize="8" fontFamily="'JetBrains Mono', monospace" fill={inkSec}>
                 → W_O

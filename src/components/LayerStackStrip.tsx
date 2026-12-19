@@ -10,6 +10,7 @@ const MIXER_COLORS: Record<LayerSpec['mixerKind'], { color: string; label: strin
   primary: { color: 'var(--stage-attention)', label: 'Global Primary Attn' },
   swa: { color: 'var(--stage-hybrid)', label: 'Sliding-Window Attn' },
   deltanet: { color: 'var(--stage-position)', label: 'Gated DeltaNet' },
+  deltaproduct: { color: 'var(--stage-position)', label: 'Gated DeltaProduct' },
   kda: { color: 'var(--stage-position)', label: 'Kimi Delta Attn' },
   mamba2: { color: 'var(--stage-norm)', label: 'Mamba-2 SSM' },
   mamba3: { color: 'var(--stage-norm)', label: 'Mamba-3 SSM' },

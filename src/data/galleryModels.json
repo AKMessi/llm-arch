@@ -1,5 +1,191 @@
 [
   {
+    "id": "muse-glimmer-1-5-30b",
+    "name": "Muse Glimmer 1.5 30B",
+    "company": "Meta",
+    "country": "US",
+    "date": "2026-12-18",
+    "summary": "Meta kept the 52-layer text decoder architecture from Muse Glimmer 1.0 and increased the context window from 131,072 to 1,048,576 tokens. The new vision encoder also accepts video.",
+    "highlight": "Each group of 4 layers starts with 3 layers that use RoPE and a 2,048-token sliding window. The 4th layer attends to the full sequence without positional embeddings.",
+    "scale": "29.6B parameters (including perception encoder)",
+    "totalParamsB": 29.6,
+    "activeParamsB": 29.6,
+    "contextTokensRaw": "1,048,576",
+    "contextTokens": 1048576,
+    "vocabSizeRaw": "202,048 (~202k)",
+    "vocabSize": 202048,
+    "licenseName": "Apache License 2.0",
+    "decoderType": "Dense",
+    "attention": "Gated GQA with scaleless QK-Norm, local-only RoPE, global NoPE, and 3:1 sliding-window/global attention",
+    "layerMix": "39 sliding-window + 13 global gated GQA",
+    "kvCachePerTokenRaw": "52 KiB",
+    "kvCacheKiB": 52.0,
+    "concepts": [
+      "rmsnorm",
+      "gqa",
+      "qk_norm",
+      "swa",
+      "gated_attention",
+      "nope",
+      "rope",
+      "silu"
+    ],
+    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-glimmer-1-5-30b.webp",
+    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-muse-glimmer-1-5-30b",
+    "configUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/config.json",
+    "configRepo": "meta-models/Muse-Glimmer-1.5-30B",
+    "techReportUrl": "https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology"
+  },
+  {
+    "id": "mistral-5-nano-preview-95b-a7b",
+    "name": "Mistral 5 Nano Preview 95B-A7B",
+    "company": "Mistral AI",
+    "country": "FR",
+    "date": "2026-12-17",
+    "summary": "Mistral 5 Nano is a vision-language model. Its text decoder combines 32 Gated DeltaProduct layers with 8 sparse multi-query attention layers.",
+    "highlight": "The router selects 10 of 512 experts before the attention layer runs. These experts can run in parallel with attention. The shared expert uses the attention output.",
+    "scale": "95.2B total, 6.7B active (7.0% active)",
+    "totalParamsB": 95.2,
+    "activeParamsB": 6.7,
+    "contextTokensRaw": "1,048,576",
+    "contextTokens": 1048576,
+    "vocabSizeRaw": "262,144",
+    "vocabSize": 262144,
+    "licenseName": "Mistral 5 Ecosystem Open-Weight License",
+    "decoderType": "Hybrid MoE",
+    "attention": "Gated DeltaProduct and sparse multi-query attention (MQA). A DeepSeek Sparse Attention indexer selects up to 2,048 positions per token for all 16 query heads.",
+    "layerMix": "40 blocks (32 Gated DeltaProduct + 8 sparse MQA). 28 use shortcut latent MoE, 4 use a dense FFN, and 8 skip the FFN.",
+    "kvCachePerTokenRaw": "10 KiB (includes indexer keys)",
+    "kvCacheKiB": 10.0,
+    "concepts": [
+      "rmsnorm",
+      "hybrid_attention",
+      "deepseek_sparse_attention",
+      "latent_moe",
+      "moe",
+      "nope",
+      "mtp"
+    ],
+    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-5-nano-preview-95b-a7b.webp",
+    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-mistral-5-nano-preview-95b-a7b",
+    "configUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/params.json",
+    "configRepo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "techReportUrl": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html#mistral-5-nano"
+  },
+  {
+    "id": "mistral-5-flash-preview-422b-a24b",
+    "name": "Mistral 5 Flash Preview 422B-A24B",
+    "company": "Mistral AI",
+    "country": "FR",
+    "date": "2026-12-17",
+    "summary": "Mistral 5 Flash is a vision-language model. Its text decoder combines 40 Gated DeltaProduct layers with 12 sparse multi-query attention layers.",
+    "highlight": "The router selects 10 of 512 experts before the attention layer runs. These experts can run in parallel with attention. The shared expert uses the attention output.",
+    "scale": "422.1B total, 24.1B active (5.7% active)",
+    "totalParamsB": 422.1,
+    "activeParamsB": 24.1,
+    "contextTokensRaw": "1,048,576",
+    "contextTokens": 1048576,
+    "vocabSizeRaw": "262,144",
+    "vocabSize": 262144,
+    "licenseName": "Mistral 5 Ecosystem Open-Weight License",
+    "decoderType": "Hybrid MoE",
+    "attention": "Gated DeltaProduct and sparse multi-query attention (MQA). A DeepSeek Sparse Attention indexer selects up to 2,048 positions per token for all 32 query heads.",
+    "layerMix": "52 blocks (40 Gated DeltaProduct + 12 sparse MQA). 36 use shortcut latent MoE, 4 use a dense FFN, and 12 skip the FFN.",
+    "kvCachePerTokenRaw": "15 KiB (includes indexer keys)",
+    "kvCacheKiB": 15.0,
+    "concepts": [
+      "rmsnorm",
+      "hybrid_attention",
+      "deepseek_sparse_attention",
+      "latent_moe",
+      "moe",
+      "nope",
+      "mtp"
+    ],
+    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-5-flash-preview-422b-a24b.webp",
+    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-mistral-5-flash-preview-422b-a24b",
+    "configUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/params.json",
+    "configRepo": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "techReportUrl": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html#mistral-5-flash"
+  },
+  {
+    "id": "deepseek-v4-1-flash-1214",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "company": "DeepSeek",
+    "country": "CN",
+    "date": "2026-12-14",
+    "summary": "The December 14 checkpoint uses a 20-layer causal encoder and a 20-layer decoder with CSA2 cache sharing and Engram memory. The figure shows the text backbone.",
+    "highlight": "Decoder global KV comes from final encoder states. Single-Pass mHC mixes four residual streams around each attention and MoE sublayer. The three draft layers implement DSpark.",
+    "scale": "552B backbone + 196B Engram; 8B active prefill, 16B active decode (2.9% of backbone)",
+    "totalParamsB": 552.0,
+    "activeParamsB": 8.0,
+    "contextTokensRaw": "1,048,576",
+    "contextTokens": 1048576,
+    "vocabSizeRaw": "129,280",
+    "vocabSize": 129280,
+    "licenseName": "MIT License",
+    "decoderType": "Sparse MoE (causal encoder-decoder)",
+    "attention": "MLA-style CSA2 + SWA with cross-layer KV and sparse-index reuse",
+    "layerMix": "20 encoder + 20 decoder layers; 2 SWA-only + 38 CSA2/SWA",
+    "kvCachePerTokenRaw": "3.125 KiB (growing global cache only)",
+    "kvCacheKiB": 3.125,
+    "concepts": [
+      "rmsnorm",
+      "mhc",
+      "kv_sharing",
+      "swa",
+      "moe",
+      "rope",
+      "silu"
+    ],
+    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-1-flash-1214.webp",
+    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-deepseek-v4-1-flash-1214",
+    "configUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json",
+    "configRepo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "techReportUrl": "https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html#deepseek-v4-1-flash-1214"
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "name": "Qwen4 35B-A3B",
+    "company": "Alibaba Cloud",
+    "country": "CN",
+    "date": "2026-12-03",
+    "summary": "Qwen4 is a vision-language MoE. Its text decoder repeats three Gated DeltaNet layers followed by one Qwen Sparse Attention layer ten times. Each layer uses 8 of 256 routed experts and one shared expert per token.",
+    "highlight": "Each gated residual read applies RMSNorm to the four residual branches before mixing them. At layer 2, bigram and trigram embeddings add information about nearby tokens.",
+    "scale": "35B core, 3B active (8.6% active), plus 20B n-gram embeddings and 2B MTP",
+    "totalParamsB": 35.0,
+    "activeParamsB": 3.0,
+    "contextTokensRaw": "1,048,576 native",
+    "contextTokens": 1048576,
+    "vocabSizeRaw": "248,320 (padded)",
+    "vocabSize": 248320,
+    "licenseName": "Apache License 2.0",
+    "decoderType": "Sparse hybrid",
+    "attention": "3:1 Gated DeltaNet and Qwen Sparse Attention (QSA). QSA uses 16 query heads and 2 KV heads.",
+    "layerMix": "30 Gated DeltaNet + 10 QSA",
+    "kvCachePerTokenRaw": "20.625 KiB (main keys and values plus pooled indexer keys)",
+    "kvCacheKiB": 20.625,
+    "concepts": [
+      "rmsnorm",
+      "hybrid_attention",
+      "qwen_sparse_attention",
+      "gated_residuals",
+      "gqa",
+      "gated_attention",
+      "per_layer_embeddings",
+      "moe",
+      "qk_norm",
+      "rope",
+      "silu",
+      "mtp"
+    ],
+    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen4-35b-a3b.webp",
+    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-qwen4-35b-a3b",
+    "configUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json",
+    "configRepo": "Qwen/Qwen4-35B-A3B",
+    "techReportUrl": ""
+  },
+  {
     "id": "minimax-m4-2-74t-a66b",
     "name": "MiniMax M4 2.74T-A66B",
     "company": "MiniMax",
@@ -69,13 +255,49 @@
     "techReportUrl": "https://openeurollm.eu/blog/prelude-announcement"
   },
   {
+    "id": "infix-v1-209b-a14b",
+    "name": "InfiX-V1 209B-A14B",
+    "company": "InfiX",
+    "country": "SG",
+    "date": "2026-12-01",
+    "summary": "InfiX-V1 has 42 decoder blocks. The first uses a dense feed-forward network. In each of the remaining 41, a token passes through one shared expert and 13 of 288 routed experts.",
+    "highlight": "The sliding-window layers use eight KV heads with 192-dimensional keys. The full-attention layers use four KV heads with 128-dimensional keys. Both use 128-dimensional values.",
+    "scale": "209B total, 14B active (6.7% active)",
+    "totalParamsB": 209.0,
+    "activeParamsB": 14.0,
+    "contextTokensRaw": "262,144 in the released config (up to 1M reported)",
+    "contextTokens": 1048576,
+    "vocabSizeRaw": "129,280",
+    "vocabSize": 129280,
+    "licenseName": "MIT",
+    "decoderType": "Sparse MoE",
+    "attention": "Grouped-query attention with Q/K RMSNorm, partial RoPE, and a learned attention sink per query head",
+    "layerMix": "30 sliding-window GQA + 12 full GQA",
+    "kvCachePerTokenRaw": "174 KiB",
+    "kvCacheKiB": 174.0,
+    "concepts": [
+      "rmsnorm",
+      "gqa",
+      "swa",
+      "qk_norm",
+      "rope",
+      "moe",
+      "silu"
+    ],
+    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/infix-v1.webp",
+    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-infix-v1-209b-a14b",
+    "configUrl": "https://huggingface.co/InfiX-ai/InfiX-V1-base/blob/main/config.json",
+    "configRepo": "InfiX-ai/InfiX-V1-base",
+    "techReportUrl": "https://arxiv.org/abs/2611.41324"
+  },
+  {
     "id": "dr-tulu2-4b",
     "name": "DR-Tulu2 4B",
     "company": "Ai2",
     "country": "US",
     "date": "2026-12-01",
     "summary": "Ai2 trained Qwen3.5-4B to search and read sources over multiple turns. The diagram shows its 32-layer language decoder, which uses a dense SwiGLU feed-forward network with an intermediate width of 9,216 in every layer.",
-    "highlight": "Every fourth layer uses full attention with RoPE on 64 of each head’s 256 dimensions. The three intervening Gated DeltaNet layers keep a fixed-size recurrent state.",
+    "highlight": "Every fourth layer uses full attention with RoPE on 64 of each head’s 256 dimensions. The three intervening Gated DeltaNet layers keep a fixed-size recurrent state. Ai2's checkpoint omits the MTP head listed in its config.",
     "scale": "4.54B total (including the vision encoder)",
     "totalParamsB": 4.54,
     "activeParamsB": 4.54,
@@ -497,8 +719,7 @@
       "gated_attention",
       "attention_residuals",
       "shortconv",
-      "moe",
-      "mtp"
+      "moe"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-small.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-inkling-2-small",
@@ -561,8 +782,8 @@
     "decoderType": "Sparse MoE",
     "attention": "Gated HCA and MLA with DeepSeek Sparse Attention, VHA, and QK-Norm",
     "layerMix": "37 HCA + 6 MLA/DSA; 1 dense FFN + 42 latent MoE",
-    "kvCachePerTokenRaw": "8.54 KiB (growing global cache only)",
-    "kvCacheKiB": 8.54,
+    "kvCachePerTokenRaw": "8.5390625 KiB (growing global cache only)",
+    "kvCacheKiB": 8.5391,
     "concepts": [
       "rmsnorm",
       "csa_hca",
@@ -874,6 +1095,42 @@
     "techReportUrl": "https://recursive.com/updates/introducing-recursive-flint"
   },
   {
+    "id": "deepseek-v4-1-flash-1017",
+    "name": "DeepSeek-V4.1-Flash-1017",
+    "company": "DeepSeek",
+    "country": "CN",
+    "date": "2026-10-17",
+    "summary": "The October 17 checkpoint uses a 20-layer causal encoder and a 20-layer decoder with CSA2 cache sharing and Engram memory. The figure shows the text backbone.",
+    "highlight": "Decoder global KV comes from final encoder states. Single-Pass mHC mixes four residual streams around each attention and MoE sublayer. The three draft layers implement DSpark.",
+    "scale": "552B backbone + 196B Engram; 8B active prefill, 16B active decode (2.9% of backbone)",
+    "totalParamsB": 552.0,
+    "activeParamsB": 8.0,
+    "contextTokensRaw": "1,048,576",
+    "contextTokens": 1048576,
+    "vocabSizeRaw": "129,280",
+    "vocabSize": 129280,
+    "licenseName": "MIT License",
+    "decoderType": "Sparse MoE (causal encoder-decoder)",
+    "attention": "MLA-style CSA2 + SWA with cross-layer KV and sparse-index reuse",
+    "layerMix": "20 encoder + 20 decoder layers; 2 SWA-only + 38 CSA2/SWA",
+    "kvCachePerTokenRaw": "3.125 KiB (growing global cache only)",
+    "kvCacheKiB": 3.125,
+    "concepts": [
+      "rmsnorm",
+      "mhc",
+      "kv_sharing",
+      "swa",
+      "moe",
+      "rope",
+      "silu"
+    ],
+    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-1-flash-1017.webp",
+    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-deepseek-v4-1-flash-1017",
+    "configUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/config.json",
+    "configRepo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "techReportUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf"
+  },
+  {
     "id": "reflection-beam-501b",
     "name": "Reflection Beam 501B",
     "company": "Reflection",
@@ -1041,8 +1298,8 @@
     "decoderType": "Sparse hybrid",
     "attention": "7:1 Kimi Delta Attention and gated MLA",
     "layerMix": "63 Kimi Delta Attention + 9 gated MLA + 1 MTP layer",
-    "kvCachePerTokenRaw": "10.1 KiB",
-    "kvCacheKiB": 10.1,
+    "kvCachePerTokenRaw": "10.125 KiB",
+    "kvCacheKiB": 10.125,
     "concepts": [
       "rmsnorm",
       "mla",
@@ -1176,7 +1433,7 @@
     "company": "Xiaomi",
     "country": "CN",
     "date": "2026-09-21",
-    "summary": "Omnimodal sparse MoE model with the MiMo-V2.5-Pro text backbone, mixed-domain reinforcement learning, and a five-layer DFlash speculative decoder.",
+    "summary": "Omnimodal sparse MoE model with the MiMo-V2.5-Pro text backbone and mixed-domain reinforcement learning. The release includes three native MTP layers and a separate five-layer DFlash drafter.",
     "highlight": "Uses 384 routed experts with top-8 routing, one dense prefix layer, no shared experts, and a 128-token sliding window.",
     "scale": "1.02T total, 42B active (4.1% active)",
     "totalParamsB": 1020.0,
@@ -1212,7 +1469,7 @@
     "company": "Xiaomi",
     "country": "CN",
     "date": "2026-09-21",
-    "summary": "Omnimodal sparse MoE model with the MiMo-V2.5 text backbone, mixed-domain reinforcement learning, and a five-layer DFlash speculative decoder.",
+    "summary": "Omnimodal sparse MoE model with the MiMo-V2.5 text backbone and mixed-domain reinforcement learning. The release includes three native MTP layers and a separate five-layer DFlash drafter.",
     "highlight": "Uses 256 routed experts with top-8 routing, one dense prefix layer, no shared experts, and a 128-token sliding window.",
     "scale": "309B total, 15B active (4.9% active)",
     "totalParamsB": 309.0,
@@ -1315,42 +1572,6 @@
     "configUrl": "https://huggingface.co/SHSLab/Step-5-Preview-BF16/blob/main/config.json",
     "configRepo": "SHSLab/Step-5-Preview-BF16",
     "techReportUrl": "https://www.stepfun.com/step-5-preview"
-  },
-  {
-    "id": "deepseek-v4-1-flash",
-    "name": "DeepSeek V4.1-Flash",
-    "company": "DeepSeek",
-    "country": "CN",
-    "date": "2026-09-10",
-    "summary": "Causal encoder-decoder MoE with CSA2 cache sharing, Engram memory, and a million-token context. The figure shows the text backbone.",
-    "highlight": "Decoder global KV comes from final encoder states. Single-Pass mHC mixes four residual streams around each attention and MoE sublayer.",
-    "scale": "552B backbone + 196B Engram; 8B active prefill, 16B active decode (2.9% of backbone)",
-    "totalParamsB": 552.0,
-    "activeParamsB": 8.0,
-    "contextTokensRaw": "1,048,576",
-    "contextTokens": 1048576,
-    "vocabSizeRaw": "129,280",
-    "vocabSize": 129280,
-    "licenseName": "MIT License",
-    "decoderType": "Sparse MoE (causal encoder-decoder)",
-    "attention": "MLA-style CSA2 + SWA with cross-layer KV and sparse-index reuse",
-    "layerMix": "20 encoder + 20 decoder layers; 2 SWA-only + 38 CSA2/SWA",
-    "kvCachePerTokenRaw": "3.125 KiB (growing global cache only)",
-    "kvCacheKiB": 3.125,
-    "concepts": [
-      "rmsnorm",
-      "mhc",
-      "kv_sharing",
-      "swa",
-      "moe",
-      "rope",
-      "silu"
-    ],
-    "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-1-flash.webp",
-    "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-deepseek-v4-1-flash",
-    "configUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json",
-    "configRepo": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "techReportUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf"
   },
   {
     "id": "tencent-hy4-preview-770b-a49b",
@@ -1477,7 +1698,7 @@
     "country": "US",
     "date": "2026-08-23",
     "summary": "Uses the same sparse-hybrid decoder geometry as Qwen3.6 35B-A3B, paired with Ornith's self-improvement training recipe.",
-    "highlight": "Matches Qwen3.6 35B-A3B's 40-layer decoder geometry, with 256 routed experts, top-8 routing, and one shared expert.",
+    "highlight": "Matches Qwen3.6 35B-A3B's 40-layer decoder geometry, with 256 routed experts, top-8 routing, and one shared expert. The checkpoint also includes one MTP layer.",
     "scale": "35B total, 3B active (8.6% active)",
     "totalParamsB": 35.0,
     "activeParamsB": 3.0,
@@ -1637,8 +1858,8 @@
     "decoderType": "Sparse hybrid",
     "attention": "5:1 Kimi Delta Attention and gated MLA",
     "layerMix": "35 Kimi Delta Attention + 7 gated MLA + 1 MTP layer",
-    "kvCachePerTokenRaw": "7.9 KiB",
-    "kvCacheKiB": 7.9,
+    "kvCachePerTokenRaw": "7.875 KiB",
+    "kvCacheKiB": 7.875,
     "concepts": [
       "rmsnorm",
       "mla",
@@ -1806,7 +2027,7 @@
     "country": "KR",
     "date": "2026-07-21",
     "summary": "Large sparse MoE that combines Grouped Differential Latent Attention, per-expert PolyNorm, and modified mHC in a 53-layer decoder.",
-    "highlight": "Routes each token through 8 of 384 experts plus one shared expert, with per-expert PolyNorm and a 3:1 sliding-window/full GDLA pattern.",
+    "highlight": "Routes each token through 8 of 384 experts plus one shared expert, with per-expert PolyNorm and a 3:1 sliding-window/full GDLA pattern. A one-layer MTP head drafts candidate tokens for the decoder to verify.",
     "scale": "314B total, 13B active (4.1% active)",
     "totalParamsB": 314.0,
     "activeParamsB": 13.0,
@@ -1912,7 +2133,7 @@
     "country": "NG",
     "date": "2026-07-20",
     "summary": "Agent-oriented Qwen3.6-27B derivative that adds a rank-32 LoRA adapter for coding, structured tool use, and long multi-turn execution.",
-    "highlight": "Retains Qwen3.6-27B's 64-layer hybrid stack while adapting its attention, DeltaNet, and FFN projections through rank-32 LoRA.",
+    "highlight": "Retains Qwen3.6-27B's 64-layer hybrid stack while adapting its attention, DeltaNet, and FFN projections through rank-32 LoRA. The MTP head ships with the Qwen base model. BTL-3 distributes only the adapter.",
     "scale": "27B base + 934 MB LoRA adapter",
     "totalParamsB": 27.0,
     "activeParamsB": 27.0,
@@ -1948,7 +2169,7 @@
     "country": "US",
     "date": "2026-07-15",
     "summary": "Thinking Machines Lab's native multimodal model combines a 66-layer sparse MoE decoder with a 5:1 mix of local and global GQA.",
-    "highlight": "Uses learned relative-position bias instead of RoPE and adds four short convolutions to each decoder layer.",
+    "highlight": "Uses learned relative-position bias instead of RoPE and adds four short convolutions to each decoder layer. Thinking Machines also released eight MTP layers.",
     "scale": "975B total, 41B active (4.2% active)",
     "totalParamsB": 975.0,
     "activeParamsB": 41.0,
@@ -2054,7 +2275,7 @@
     "country": "CN",
     "date": "2026-06-17",
     "summary": "Long-context GLM refresh that keeps the 744B sparse MoE backbone and adds IndexShare for 1M-token DSA inference.",
-    "highlight": "Reuses each full DSA indexer result across the next three layers, making 1M-token sparse attention cheaper.",
+    "highlight": "Reuses each full DSA indexer result across the next three layers, making 1M-token sparse attention cheaper. The checkpoint includes one MTP layer.",
     "scale": "744B total, 40B active (5.4% active)",
     "totalParamsB": 744.0,
     "activeParamsB": 40.0,
@@ -2074,7 +2295,8 @@
       "deepseek_sparse_attention",
       "index_share",
       "moe",
-      "rope"
+      "rope",
+      "mtp"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.2.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-glm-5-2",
@@ -2122,7 +2344,7 @@
     "country": "CN",
     "date": "2026-06-13",
     "summary": "Native multimodal MiniMax model that adds sparse attention to an M2-style MoE backbone for 1M-token context.",
-    "highlight": "Uses three dense prefix layers, then 57 sparse-attention MoE layers with 128 routed experts and 4 routed plus 1 shared expert active per token.",
+    "highlight": "Uses three dense prefix layers, then 57 sparse-attention MoE layers with 128 routed experts and 4 routed plus 1 shared expert active per token. The configuration lists seven MTP modules. MiniMax omitted their weights from this release.",
     "scale": "428B total, 23B active (5.4% active)",
     "totalParamsB": 428.0,
     "activeParamsB": 23.0,
@@ -2168,8 +2390,8 @@
     "decoderType": "Sparse MoE",
     "attention": "MLA",
     "layerMix": "61 MLA",
-    "kvCachePerTokenRaw": "68.6 KiB",
-    "kvCacheKiB": 68.6,
+    "kvCachePerTokenRaw": "68.625 KiB",
+    "kvCacheKiB": 68.625,
     "concepts": [
       "rmsnorm",
       "mla",
@@ -2225,7 +2447,7 @@
     "country": "US",
     "date": "2026-06-04",
     "summary": "NVIDIA's Ultra model scales the Nemotron 3 hybrid stack to 550B total parameters while keeping 55B active per token.",
-    "highlight": "Scales the latent-MoE hybrid to 108 layers with 48 Mamba-2, 48 latent MoE, and 12 GQA layers.",
+    "highlight": "Scales the latent-MoE hybrid to 108 layers with 48 Mamba-2, 48 latent MoE, and 12 GQA layers. Its MTP module pairs attention with an MoE block.",
     "scale": "550B total, 55B active (10% active)",
     "totalParamsB": 550.0,
     "activeParamsB": 55.0,
@@ -2244,7 +2466,8 @@
       "nope",
       "gqa",
       "moe",
-      "hybrid_attention"
+      "hybrid_attention",
+      "mtp"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-ultra-550b-a55b.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-nemotron-3-ultra-550b-a55b",
@@ -2491,7 +2714,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-zaya1-8b",
     "configUrl": "https://huggingface.co/Zyphra/ZAYA1-8B/blob/main/config.json",
     "configRepo": "Zyphra/ZAYA1-8B",
-    "techReportUrl": "https://arxiv.org/abs/2605.05365"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures#%C2%A74-compressed-convolutional-attention-zaya1-8b"
   },
   {
     "id": "granite-4-1-30b",
@@ -2559,7 +2782,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-laguna-xs-2",
     "configUrl": "https://huggingface.co/poolside/Laguna-XS.2/blob/main/config.json",
     "configRepo": "poolside/Laguna-XS.2",
-    "techReportUrl": "https://poolside.ai/assets/laguna/laguna-m1-xs2-technical-report.pdf"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures#%C2%A73-layer-wise-attention-budgeting-laguna-xs2"
   },
   {
     "id": "deepseek-v4-pro",
@@ -2580,8 +2803,8 @@
     "decoderType": "Sparse MoE",
     "attention": "MLA-style CSA/HCA with mHC",
     "layerMix": "61 CSA/HCA",
-    "kvCachePerTokenRaw": "9.62 KiB (growing global cache only)",
-    "kvCacheKiB": 9.62,
+    "kvCachePerTokenRaw": "9.6171875 KiB (growing global cache only)",
+    "kvCacheKiB": 9.6172,
     "concepts": [
       "rmsnorm",
       "csa_hca",
@@ -2596,7 +2819,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-deepseek-v4-pro",
     "configUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/config.json",
     "configRepo": "deepseek-ai/DeepSeek-V4-Pro",
-    "techReportUrl": "https://arxiv.org/abs/2606.19348"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures#%C2%A75-csahca-mhc-and-compressed-attention-caches-deepseek-v4"
   },
   {
     "id": "deepseek-v4-flash",
@@ -2617,8 +2840,8 @@
     "decoderType": "Sparse MoE",
     "attention": "MLA-style CSA/HCA with mHC",
     "layerMix": "2 SWA-only + 21 CSA + 20 HCA",
-    "kvCachePerTokenRaw": "6.72 KiB (growing global cache only)",
-    "kvCacheKiB": 6.72,
+    "kvCachePerTokenRaw": "6.71875 KiB (growing global cache only)",
+    "kvCacheKiB": 6.7188,
     "concepts": [
       "rmsnorm",
       "csa_hca",
@@ -2633,7 +2856,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-deepseek-v4-flash",
     "configUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/config.json",
     "configRepo": "deepseek-ai/DeepSeek-V4-Flash",
-    "techReportUrl": "https://arxiv.org/abs/2606.19348"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures#%C2%A75-csahca-mhc-and-compressed-attention-caches-deepseek-v4"
   },
   {
     "id": "tencent-hy3-preview-295b-a21b",
@@ -2689,8 +2912,8 @@
     "decoderType": "Sparse hybrid",
     "attention": "Lightning Attention plus MLA",
     "layerMix": "10 MLA + 70 Lightning Attention + 1 MTP layer",
-    "kvCachePerTokenRaw": "11.2 KiB",
-    "kvCacheKiB": 11.2,
+    "kvCachePerTokenRaw": "11.25 KiB",
+    "kvCacheKiB": 11.25,
     "concepts": [
       "rmsnorm",
       "mla",
@@ -2711,7 +2934,7 @@
     "country": "CN",
     "date": "2026-04-22",
     "summary": "Trillion-parameter sparse MoE model for long-horizon agentic and software-engineering tasks.",
-    "highlight": "Scales the MiMo-V2.5 Pro stack to 70 layers, 384 routed experts, top-8 routing, and a 1M-token context window.",
+    "highlight": "Scales the MiMo-V2.5 Pro stack to 70 layers, 384 routed experts, top-8 routing, and a 1M-token context window. Three MTP modules with dense feed-forward networks draft tokens for the main decoder.",
     "scale": "1.02T total, 42B active (4.1% active)",
     "totalParamsB": 1020.0,
     "activeParamsB": 42.0,
@@ -2730,7 +2953,8 @@
       "gqa",
       "swa",
       "moe",
-      "rope"
+      "rope",
+      "mtp"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo25-pro.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-xiaomi-mimo-v2-5-pro-1-02t",
@@ -2780,7 +3004,7 @@
     "country": "CN",
     "date": "2026-04-22",
     "summary": "Dense Qwen3.6 model that keeps the Qwen3.5-style Gated DeltaNet/Gated Attention hybrid stack while replacing MoE blocks with dense FFNs.",
-    "highlight": "Uses a 64-layer dense hybrid layout with 48 DeltaNet layers and 16 full-attention layers.",
+    "highlight": "Uses a 64-layer dense hybrid layout with 48 DeltaNet layers and 16 full-attention layers. Qwen also released one MTP layer for speculative decoding.",
     "scale": "27B parameters",
     "totalParamsB": 27.0,
     "activeParamsB": 27.0,
@@ -2799,7 +3023,8 @@
       "gqa",
       "gated_attention",
       "hybrid_attention",
-      "rope"
+      "rope",
+      "mtp"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-27b.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-qwen3-6-27b",
@@ -2826,8 +3051,8 @@
     "decoderType": "Sparse MoE",
     "attention": "MLA",
     "layerMix": "61 MLA",
-    "kvCachePerTokenRaw": "68.6 KiB",
-    "kvCacheKiB": 68.6,
+    "kvCachePerTokenRaw": "68.625 KiB",
+    "kvCacheKiB": 68.625,
     "concepts": [
       "rmsnorm",
       "mla",
@@ -2847,7 +3072,7 @@
     "country": "CN",
     "date": "2026-04-15",
     "summary": "Compact Qwen3.6 open-weight MoE that keeps the Qwen3.5 hybrid Gated DeltaNet/Gated Attention recipe while activating only about 3B parameters.",
-    "highlight": "Uses 256 experts with 8 routed plus 1 shared expert active inside a 40-layer hybrid stack.",
+    "highlight": "Uses 256 experts with 8 routed plus 1 shared expert active inside a 40-layer hybrid stack. A separate MTP layer can draft tokens for the decoder to verify.",
     "scale": "35B total, 3B active (8.6% active)",
     "totalParamsB": 35.0,
     "activeParamsB": 3.0,
@@ -2867,7 +3092,8 @@
       "gqa",
       "gated_attention",
       "hybrid_attention",
-      "rope"
+      "rope",
+      "mtp"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-35b-a3b.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-qwen3-6-35b-a3b",
@@ -2944,7 +3170,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-gemma-4-e4b",
     "configUrl": "https://huggingface.co/google/gemma-4-E4B-it/blob/main/config.json",
     "configRepo": "google/gemma-4-E4B-it",
-    "techReportUrl": "https://ai.google.dev/gemma/docs/core/model_card_4"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures#%C2%A71-reusing-kv-tensors-across-layers-to-shrink-the-cache-gemma-4"
   },
   {
     "id": "gemma-4-e2b",
@@ -2979,7 +3205,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-gemma-4-e2b",
     "configUrl": "https://huggingface.co/google/gemma-4-E2B-it/blob/main/config.json",
     "configRepo": "google/gemma-4-E2B-it",
-    "techReportUrl": "https://ai.google.dev/gemma/docs/core/model_card_4"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures#%C2%A71-reusing-kv-tensors-across-layers-to-shrink-the-cache-gemma-4"
   },
   {
     "id": "gemma-4-31b",
@@ -3013,7 +3239,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-gemma-4-31b",
     "configUrl": "https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json",
     "configRepo": "google/gemma-4-31B-it",
-    "techReportUrl": "https://ai.google.dev/gemma/docs/core/model_card_4"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison#%C2%A723-gemma-4"
   },
   {
     "id": "gemma-4-26b-a4b",
@@ -3048,7 +3274,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-gemma-4-26b-a4b",
     "configUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/main/config.json",
     "configRepo": "google/gemma-4-26B-A4B-it",
-    "techReportUrl": "https://ai.google.dev/gemma/docs/core/model_card_4"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison#%C2%A723-gemma-4"
   },
   {
     "id": "minimax-m2-7-230b",
@@ -3057,7 +3283,7 @@
     "country": "CN",
     "date": "2026-03-18",
     "summary": "Agent-focused 230B follow-up built for self-evolution, agent harnesses, and productivity workflows.",
-    "highlight": "Keeps the M2.5-style 62-layer sparse MoE stack and adds three MTP modules for speculative decoding support.",
+    "highlight": "The checkpoint retains M2.5's 62-layer sparse MoE backbone. MiniMax omitted the weights for the three MTP modules listed in the configuration.",
     "scale": "230B total, 10B active (4.3% active)",
     "totalParamsB": 230.0,
     "activeParamsB": 10.0,
@@ -3076,7 +3302,6 @@
       "qk_norm",
       "gqa",
       "moe",
-      "mtp",
       "rope"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-7-230b.webp",
@@ -3185,7 +3410,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-nemotron-3-super-120b-a12b",
     "configUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/main/config.json",
     "configRepo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
-    "techReportUrl": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison#%C2%A7182-nemotron-3-super"
   },
   {
     "id": "sarvam-30b",
@@ -3219,7 +3444,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-sarvam-30b",
     "configUrl": "https://huggingface.co/sarvamai/sarvam-30b/blob/main/config.json",
     "configRepo": "sarvamai/sarvam-30b",
-    "techReportUrl": "https://www.sarvam.ai/blogs/sarvam-30b-105b"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A7update-1-sarvam-30b-and-105b-mar-6-2026"
   },
   {
     "id": "sarvam-105b",
@@ -3254,7 +3479,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-sarvam-105b",
     "configUrl": "https://huggingface.co/sarvamai/sarvam-105b/blob/main/config.json",
     "configRepo": "sarvamai/sarvam-105b",
-    "techReportUrl": "https://www.sarvam.ai/blogs/sarvam-30b-105b"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A7update-1-sarvam-30b-and-105b-mar-6-2026"
   },
   {
     "id": "qwen3-5-397b",
@@ -3263,7 +3488,7 @@
     "country": "CN",
     "date": "2026-02-16",
     "summary": "Mainline Qwen refresh that brings the Next-style hybrid attention into the flagship series.",
-    "highlight": "Turns the former Qwen3-Next side branch into the new core design with 512 experts and 17B active parameters.",
+    "highlight": "Turns the former Qwen3-Next side branch into the new core design with 512 experts and 17B active parameters. The checkpoint includes one MTP layer for speculative decoding.",
     "scale": "397B total, 17B active (4.3% active)",
     "totalParamsB": 397.0,
     "activeParamsB": 17.0,
@@ -3283,13 +3508,14 @@
       "gqa",
       "gated_attention",
       "hybrid_attention",
-      "rope"
+      "rope",
+      "mtp"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-5-397b.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-qwen3-5-397b",
     "configUrl": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json",
     "configRepo": "Qwen/Qwen3.5-397B-A17B",
-    "techReportUrl": ""
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A78-qwen35-and-the-continuation-of-hybrid-attention"
   },
   {
     "id": "ling-2-5-1t",
@@ -3310,8 +3536,8 @@
     "decoderType": "Sparse hybrid",
     "attention": "Lightning Attention plus MLA",
     "layerMix": "10 MLA + 70 Lightning Attention",
-    "kvCachePerTokenRaw": "11.2 KiB",
-    "kvCacheKiB": 11.2,
+    "kvCachePerTokenRaw": "11.25 KiB",
+    "kvCacheKiB": 11.25,
     "concepts": [
       "rmsnorm",
       "mla",
@@ -3322,7 +3548,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-ling-2-5-1t",
     "configUrl": "https://huggingface.co/inclusionAI/Ling-2.5-1T/blob/main/config.json",
     "configRepo": "inclusionAI/Ling-2.5-1T",
-    "techReportUrl": ""
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A79-ant-groups-ling-25-1t-with-lightning-attention"
   },
   {
     "id": "tiny-aya-3-35b",
@@ -3356,7 +3582,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-tiny-aya-3-35b",
     "configUrl": "https://huggingface.co/CohereLabs/tiny-aya-base/blob/main/config.json",
     "configRepo": "CohereLabs/tiny-aya-base",
-    "techReportUrl": "https://arxiv.org/pdf/2603.11510"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A710-tiny-aya-a-335b-model-with-strong-multilingual-support"
   },
   {
     "id": "minimax-m2-5-230b",
@@ -3365,7 +3591,7 @@
     "country": "CN",
     "date": "2026-02-12",
     "summary": "Popular 230B coder that opts for a classic architecture instead of the newer hybrid-attention ideas.",
-    "highlight": "Deliberately avoids sliding-window or linear-attention hybrids while keeping a 10B active path and three MTP modules.",
+    "highlight": "The full-attention backbone uses 10B active parameters per token. The configuration lists three MTP modules, and the released checkpoint omits their weights.",
     "scale": "230B total, 10B active (4.3% active)",
     "totalParamsB": 230.0,
     "activeParamsB": 10.0,
@@ -3385,14 +3611,13 @@
       "gqa",
       "swa",
       "moe",
-      "mtp",
       "rope"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-5-230b.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-minimax-m2-5-230b",
     "configUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5/blob/main/config.json",
     "configRepo": "MiniMaxAI/MiniMax-M2.5",
-    "techReportUrl": "https://arxiv.org/abs/2605.26494"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A76-minimax-m25-a-strong-coder-with-only-230b-parameters"
   },
   {
     "id": "glm-5-744b",
@@ -3427,7 +3652,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-glm-5-744b",
     "configUrl": "https://huggingface.co/zai-org/GLM-5/blob/main/config.json",
     "configRepo": "zai-org/GLM-5",
-    "techReportUrl": "https://arxiv.org/pdf/2602.15763"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison#%C2%A721-glm-5"
   },
   {
     "id": "nanbeige-4-1-3b",
@@ -3459,7 +3684,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-nanbeige-4-1-3b",
     "configUrl": "https://huggingface.co/Nanbeige/Nanbeige4.1-3B/blob/main/config.json",
     "configRepo": "Nanbeige/Nanbeige4.1-3B",
-    "techReportUrl": "https://arxiv.org/pdf/2602.13367"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A77-nanbeige-41-3b-a-strong-llama-3-successor"
   },
   {
     "id": "step-3-5-flash-196b",
@@ -3494,7 +3719,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-step-3-5-flash-196b",
     "configUrl": "https://huggingface.co/stepfun-ai/Step-3.5-Flash/blob/main/config.json",
     "configRepo": "stepfun-ai/Step-3.5-Flash",
-    "techReportUrl": "https://arxiv.org/pdf/2602.10604"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A73-stepfuns-step-35-flash-good-performance-at-great-tokenssec-throughput"
   },
   {
     "id": "longcat-flash-lite-68-5b-a3b",
@@ -3503,7 +3728,7 @@
     "country": "CN",
     "date": "2026-01-28",
     "summary": "Meituan's LongCat-Next text backbone is a lightweight MoE that shifts a large share of parameters into N-gram embeddings while keeping sparse inference around 3B active parameters.",
-    "highlight": "Uses N-gram embedding expansion, Shortcut MoE routing over 256 routed plus 128 zero/identity experts, and top-k 12 expert choices per token.",
+    "highlight": "Uses N-gram embedding expansion, Shortcut MoE routing over 256 routed plus 128 zero/identity experts, and top-k 12 expert choices per token. One MTP layer can draft tokens for speculative decoding.",
     "scale": "68.5B total, ~3B active avg (4.4% active)",
     "totalParamsB": 68.5,
     "activeParamsB": 3.0,
@@ -3522,7 +3747,8 @@
       "mla",
       "moe",
       "rope",
-      "silu"
+      "silu",
+      "mtp"
     ],
     "imageUrl": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/longcat-flash-lite-68-5b-a3b.webp",
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-longcat-flash-lite-68-5b-a3b",
@@ -3549,8 +3775,8 @@
     "decoderType": "Sparse MoE",
     "attention": "MLA",
     "layerMix": "61 MLA",
-    "kvCachePerTokenRaw": "68.6 KiB",
-    "kvCacheKiB": 68.6,
+    "kvCachePerTokenRaw": "68.625 KiB",
+    "kvCacheKiB": 68.625,
     "concepts": [
       "rmsnorm",
       "mla",
@@ -3561,7 +3787,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-kimi-k2-5",
     "configUrl": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/config.json",
     "configRepo": "moonshotai/Kimi-K2.5",
-    "techReportUrl": "https://arxiv.org/pdf/2602.02276"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight#%C2%A72-moonshot-ais-kimi-k25-a-deepseek-like-model-at-a-1-trillion-parameter-scale"
   },
   {
     "id": "arcee-ai-trinity-large-400b",
@@ -3598,7 +3824,7 @@
     "galleryUrl": "https://sebastianraschka.com/llm-architecture-gallery/#card-arcee-ai-trinity-large-400b",
     "configUrl": "https://huggingface.co/arcee-ai/Trinity-Large-Base/blob/main/config.json",
     "configRepo": "arcee-ai/Trinity-Large-Base",
-    "techReportUrl": "https://arxiv.org/pdf/2602.17004"
+    "techReportUrl": "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison#%C2%A720-arcee-ai-trinity-large"
   },
   {
     "id": "glm-4-7-355b",

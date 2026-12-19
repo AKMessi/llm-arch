@@ -103,6 +103,7 @@ export const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({
   const isGqaLike =
     config.attention === 'attn_gqa' ||
     config.attention === 'attn_gated_gqa' ||
+    config.attention === 'attn_qsa' ||
     config.attention === 'attn_kv_sharing';
   const isHybrid = config.hybrid !== 'hyb_none' && config.hybrid !== 'hyb_xlstm';
   const isSwa = config.hybrid === 'hyb_swa' || config.attention === 'attn_mla_dsa_loop';
@@ -510,7 +511,9 @@ export const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({
                       ? '1 (MQA)'
                       : config.attention === 'attn_msa2'
                         ? '1 (MSA2)'
-                        : `${dims.nKvHeads} (${Math.max(1, Math.round(dims.nHeads / dims.nKvHeads))}:1)`}
+                        : config.attention === 'attn_sparse_mqa'
+                          ? '1 (DSA MQA)'
+                          : `${dims.nKvHeads} (${Math.max(1, Math.round(dims.nHeads / dims.nKvHeads))}:1)`}
                 </span>
               </div>
               <input

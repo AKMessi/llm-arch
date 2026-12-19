@@ -41,6 +41,84 @@ export const PRESET_BLUEPRINTS: PresetBlueprint[] = [
     },
   },
   {
+    id: 'mistral-5-flash',
+    name: 'Mistral 5 Flash (422B)',
+    company: 'Mistral AI',
+    year: '2026',
+    tagline: '40 Gated DeltaProduct + 12 Sparse MQA (DSA top-2,048) + parallel shortcut LatentMoE (10/512) — 15 KiB/tok at 1M ctx!',
+    scaleBadge: '422B · 24B Act',
+    kvBadge: '15 KiB/tok',
+    galleryModelName: 'Mistral 5 Flash Preview 422B-A24B',
+    config: {
+      name: 'Mistral 5 Flash (DeltaProduct)',
+      tokenizer: 'tok_gemma_262k',
+      position: 'pos_pure_nope',
+      norm: 'norm_pre_rms',
+      attention: 'attn_sparse_mqa',
+      hybrid: 'hyb_deltaproduct',
+      ffn: 'ffn_latent_moe',
+      output: 'out_mtp',
+      dims: {
+        dModel: 6144,
+        nLayers: 52,
+        nHeads: 32,
+        nKvHeads: 1,
+        dFf: 1792,
+        nExperts: 512,
+        activeExperts: 10,
+        nSharedExperts: 1,
+        densePrefixLayers: 4,
+        mlaKvLoraRank: 512,
+        mlaQkRopeDim: 64,
+        swaWindow: 4096,
+        hybridRatio: 3,
+        loopPasses: 1,
+        contextLength: 1048576,
+        batchSize: 1,
+        precision: 'fp8',
+      },
+    },
+  },
+  {
+    id: 'qwen4-35b-a3b',
+    name: 'Qwen4 35B-A3B (1M)',
+    company: 'Alibaba Cloud',
+    year: '2026',
+    tagline: '30 Gated DeltaNet + 10 Qwen Sparse Attention (QSA), 4-branch gated residuals, Layer-2 n-gram PLE & 8/256 MoE!',
+    scaleBadge: '35B · 3B Act',
+    kvBadge: '20.6 KiB/tok',
+    galleryModelName: 'Qwen4 35B-A3B',
+    config: {
+      name: 'Qwen4 35B-A3B (DeltaNet + QSA)',
+      tokenizer: 'tok_qwen_248k',
+      position: 'pos_ple',
+      norm: 'norm_attn_res',
+      attention: 'attn_qsa',
+      hybrid: 'hyb_deltanet',
+      ffn: 'ffn_moe_shared',
+      output: 'out_mtp',
+      dims: {
+        dModel: 2048,
+        nLayers: 40,
+        nHeads: 16,
+        nKvHeads: 2,
+        dFf: 512,
+        nExperts: 256,
+        activeExperts: 8,
+        nSharedExperts: 1,
+        densePrefixLayers: 0,
+        mlaKvLoraRank: 512,
+        mlaQkRopeDim: 64,
+        swaWindow: 4096,
+        hybridRatio: 3,
+        loopPasses: 1,
+        contextLength: 1048576,
+        batchSize: 1,
+        precision: 'bf16',
+      },
+    },
+  },
+  {
     id: 'minimax-m4',
     name: 'MiniMax M4 (2.74T)',
     company: 'MiniMax',
@@ -706,7 +784,7 @@ export const PRESET_BLUEPRINTS: PresetBlueprint[] = [
 ];
 
 /**
- * Intelligently maps ANY of the 140 real models from Sebastian Raschka's
+ * Intelligently maps ANY of the 146 real models from Sebastian Raschka's
  * LLM Architecture Gallery into a faithful playable ArchitectureConfig!
  */
 export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
@@ -728,13 +806,13 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
   // 1. Tokenizer selection by vocab size or company
   let tokenizer = 'tok_llama3_128k';
   const v = model.vocabSize ?? 0;
-  if (v >= 255000 || /gemma|cohere|command|zaya/i.test(model.name)) tokenizer = 'tok_gemma_262k';
-  else if (v >= 220000 || /qwen3\.[568]|btl-3|ornith|arete/i.test(model.name)) tokenizer = 'tok_qwen_248k';
-  else if ((v >= 195000 && v <= 210000) || /inkling 2|gpt-oss/i.test(model.name)) tokenizer = 'tok_o200k';
+  if (v >= 255000 || /gemma|cohere|command|zaya|mistral 5/i.test(model.name)) tokenizer = 'tok_gemma_262k';
+  else if (v >= 220000 || /qwen3\.[568]|qwen4|btl-3|ornith|arete/i.test(model.name)) tokenizer = 'tok_qwen_248k';
+  else if ((v >= 195000 && v <= 210000) || /inkling 2|gpt-oss|muse glimmer/i.test(model.name)) tokenizer = 'tok_o200k';
   else if (/glm-5|longcat-2\.5|nanbeige 4\.3/i.test(model.name) || (v >= 154000 && v <= 170000)) tokenizer = 'tok_glm5_155k';
   else if (v >= 145000 || /qwen|mimo|reflection|glm|olala/i.test(model.name)) tokenizer = 'tok_qwen_152k';
   else if (/mistral/i.test(model.name) || (v >= 130000 && v <= 132000)) tokenizer = 'tok_tekken_131k';
-  else if (/deepseek|datology/i.test(model.name)) tokenizer = 'tok_deepseek_129k';
+  else if (/deepseek|datology/i.test(model.name) || v === 129280) tokenizer = 'tok_deepseek_129k';
   else if (v > 0 && v <= 55000) tokenizer = 'tok_gpt2_50k';
 
   // 2. Position encoding
@@ -767,6 +845,8 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
   let attention = 'attn_gqa';
   if (c.has('csa_hca')) attention = 'attn_csa_hca';
   else if (/msa2|minimax sparse attention 2/i.test(attnText)) attention = 'attn_msa2';
+  else if (/sparse multi-query|sparse mqa/i.test(attnText)) attention = 'attn_sparse_mqa';
+  else if (c.has('qwen_sparse_attention') || /qwen sparse attention|\bqsa\b/i.test(attnText)) attention = 'attn_qsa';
   else if (/difftpa|differential tensor-product/i.test(attnText)) attention = 'attn_difftpa';
   else if (c.has('mla') && c.has('deepseek_sparse_attention') && c.has('looped_depth_sharing')) {
     attention = 'attn_mla_dsa_loop';
@@ -784,6 +864,9 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
   let hybridRatio = 3;
   if (/mlstm|xlstm/i.test(attnText) || /recurrent/i.test(model.decoderType)) {
     hybrid = 'hyb_xlstm';
+  } else if (/deltaproduct/i.test(attnText)) {
+    hybrid = 'hyb_deltaproduct';
+    hybridRatio = 3;
   } else if (/mamba-3/i.test(attnText)) {
     hybrid = 'hyb_mamba3';
     hybridRatio = 4;
@@ -829,10 +912,10 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
     ffn = 'ffn_looped_depth';
     const passMatch = model.layerMix.match(/×\s*(\d+)\s*pass/i);
     loopPasses = passMatch ? Math.min(4, Math.max(2, parseInt(passMatch[1], 10))) : 2;
-  } else if (isMoE && /engram|n-gram|shortcut moe/i.test(attnText)) {
-    ffn = 'ffn_ngram_moe';
   } else if (c.has('latent_moe')) {
     ffn = 'ffn_latent_moe';
+  } else if (isMoE && /engram|n-gram|shortcut moe/i.test(attnText)) {
+    ffn = 'ffn_ngram_moe';
   } else if (isMoE) {
     const activeRatio =
       model.totalParamsB && model.activeParamsB ? model.activeParamsB / model.totalParamsB : 0.1;
@@ -847,19 +930,25 @@ export function galleryModelToConfig(model: GalleryModel): ArchitectureConfig {
 
   // 7. Output Head & Objectives
   let output = 'out_untied';
-  if (/attention sinks/i.test(attnText)) output = 'out_sinks_mtp';
+  if (/attention sinks?/i.test(attnText)) output = 'out_sinks_mtp';
   else if (c.has('mtp')) output = 'out_mtp';
   else if (/gemma 3/i.test(model.name)) output = 'out_softcap';
   else if (/tied/i.test(model.highlight) || (model.totalParamsB ?? 10) <= 4) output = 'out_tied';
 
-  // Estimate layer count from layerMix string (handling e.g. "2 sparse + 10 × (3 swa + 1 sparse)" and "68 MSA2; 4 dense + 64 MoE")
+  // Estimate layer count from layerMix string
   let nLayers = 32;
   const repeatGroup = model.layerMix.match(/(\d+)\s+[^+×;]+\+\s*(\d+)\s*×\s*\(\s*(\d+)[^+]+\+\s*(\d+)/);
+  const encDec = model.layerMix.match(/^(\d+)\s+encoder\s*\+\s*(\d+)\s+decoder/i);
+  const blocksHead = model.layerMix.match(/^(\d+)\s+blocks\b/i);
   const semicolonHead = model.layerMix.match(/^(\d+)\s+[^;]+;/);
   if (repeatGroup) {
     nLayers =
       parseInt(repeatGroup[1], 10) +
       parseInt(repeatGroup[2], 10) * (parseInt(repeatGroup[3], 10) + parseInt(repeatGroup[4], 10));
+  } else if (encDec) {
+    nLayers = parseInt(encDec[1], 10) + parseInt(encDec[2], 10);
+  } else if (blocksHead) {
+    nLayers = parseInt(blocksHead[1], 10);
   } else if (semicolonHead) {
     nLayers = parseInt(semicolonHead[1], 10);
   } else {

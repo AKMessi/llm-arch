@@ -249,7 +249,11 @@ export default function App() {
         nextDims.hybridRatio = 5;
       } else if (comp.id === 'hyb_mamba3') {
         nextDims.hybridRatio = 4;
-      } else if (comp.id === 'hyb_deltanet' || comp.id === 'hyb_kda') {
+      } else if (
+        comp.id === 'hyb_deltanet' ||
+        comp.id === 'hyb_deltaproduct' ||
+        comp.id === 'hyb_kda'
+      ) {
         nextDims.hybridRatio = 3;
       }
 

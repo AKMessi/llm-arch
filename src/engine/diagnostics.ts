@@ -96,6 +96,7 @@ export function runArchitectureDiagnostics(
     config.attention !== 'attn_mla_dsa' &&
     config.attention !== 'attn_mla_dsa_loop' &&
     config.attention !== 'attn_gated_mla' &&
+    config.attention !== 'attn_sparse_mqa' &&
     config.attention !== 'attn_csa_hca'
   ) {
     items.push({
@@ -158,6 +159,24 @@ export function runArchitectureDiagnostics(
       severity: 'synergy',
       title: `Sandwich Loop Transformer Synergy (${physics.effectiveDepth} Eff. Layers)`,
       detail: `${lb ? `${lb.opening} opening + ${lb.looped} looped ×${lb.passes} + ${lb.closing} closing` : `${dims.nLayers}×${dims.loopPasses}`} delivers deep multi-pass reasoning inside a ${(physics.params.total / 1e9).toFixed(0)}B weight footprint — matching Z.ai GLM-5.4 & Thinking Machines Inkling 2 Mini!`,
+    });
+  }
+
+  if (config.hybrid === 'hyb_deltaproduct' && config.attention === 'attn_sparse_mqa') {
+    items.push({
+      id: 'syn-mistral5-deltaproduct',
+      severity: 'synergy',
+      title: `Mistral 5 Class DeltaProduct + Sparse MQA (${physics.kvKiBPerTokenBf16.toFixed(1)} KiB/tok)`,
+      detail: `Matching Mistral 5 Flash/Nano! Multi-step Householder DeltaProduct layers deliver O(1) state tracking while periodic top-2,048 Sparse MQA/DSA layers anchor 1M-token recall in ultra-lean KV RAM.`,
+    });
+  }
+
+  if (config.attention === 'attn_qsa' && (config.hybrid === 'hyb_deltanet' || config.hybrid === 'hyb_kda')) {
+    items.push({
+      id: 'syn-qwen4-qsa',
+      severity: 'synergy',
+      title: `Qwen4 Class DeltaNet + QSA 1M Hybrid (${physics.kvKiBPerTokenBf16.toFixed(1)} KiB/tok)`,
+      detail: `Matching Qwen4 35B-A3B! 3:1 Gated DeltaNet cuts 75% of KV layers while Qwen Sparse Attention (QSA) scales native 1M-token retrieval with pooled sparse indexing and sink-free output gating.`,
     });
   }
 

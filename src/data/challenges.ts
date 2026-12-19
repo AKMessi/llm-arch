@@ -407,6 +407,18 @@ export function classifyArchetype(
       subtitle: 'CSA/HCA extreme latent compression over 4-lane mHC residual rails.',
     };
   }
+  if (config.hybrid === 'hyb_deltaproduct') {
+    return {
+      title: 'The DeltaProduct Parallel-MoE Hybrid',
+      subtitle: 'Householder DeltaProduct recurrence fused with Sparse MQA & shortcut LatentMoE.',
+    };
+  }
+  if (config.attention === 'attn_qsa') {
+    return {
+      title: 'The QSA Million-Token Hybrid',
+      subtitle: 'Gated DeltaNet linear recurrence anchored by pooled Qwen Sparse Attention.',
+    };
+  }
   if (config.attention === 'attn_msa2') {
     return {
       title: 'The Pooled-Sparse Trillion Titan',

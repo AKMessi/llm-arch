@@ -128,6 +128,12 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
       case 'attn_msa2':
         // MiniMax M4 MSA2: Shared-KV MQA (1 KV head = 2*dHead*2 B) + 4:1 pooled sparse indexer keys (+64 B) => 576 B/layer × 68 = 38.25 KiB exact!
         return (2 * 1 * dHead + 32) * 2;
+      case 'attn_sparse_mqa':
+        // Mistral 5 Flash/Nano: 1-KV Sparse MQA + DSA top-2,048 indexer keys (~1.15 KiB/layer -> ~15 KiB on Flash, ~10 KiB on Nano!)
+        return (2 * 1 * Math.max(dHead, 192) + 192) * 2;
+      case 'attn_qsa':
+        // Qwen4 Qwen Sparse Attention (QSA): Gated GQA (e.g. 2 KV heads, 256d) + pooled indexer keys => exact 20.625 KiB across 10 QSA layers!
+        return (2 * nKv * Math.max(dHead, 256) + 32) * 2;
       case 'attn_mla':
       case 'attn_mla_dsa':
       case 'attn_mla_dsa_loop':
@@ -192,6 +198,11 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
         } else if (config.hybrid === 'hyb_deltanet') {
           mixerKind = 'deltanet';
           mixerLabel = 'Gated DeltaNet';
+          layerKvBf16 = 0;
+          recurrentLayers++;
+        } else if (config.hybrid === 'hyb_deltaproduct') {
+          mixerKind = 'deltaproduct';
+          mixerLabel = 'Gated DeltaProduct';
           layerKvBf16 = 0;
           recurrentLayers++;
         } else if (config.hybrid === 'hyb_kda') {
@@ -318,6 +329,9 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
     if (layer.mixerKind === 'deltanet' || layer.mixerKind === 'kda') {
       // Q, K, V, Gate, Beta/Alpha + ShortConv + Out proj ≈ 4.5 d^2
       attentionTotal += 4.5 * d * d;
+    } else if (layer.mixerKind === 'deltaproduct') {
+      // Multi-step Householder Gated DeltaProduct ≈ 4.8 d^2
+      attentionTotal += 4.8 * d * d;
     } else if (layer.mixerKind === 'mamba2') {
       // Expand 2× in_proj, conv, dt/B/C, out_proj ≈ 6 d^2
       attentionTotal += 6 * d * d;
@@ -342,9 +356,12 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
       } else if (config.attention === 'attn_difftpa') {
         // Signal + noise Q projections + rank-4 factorized KV + output gate
         attentionTotal += 3.2 * d * d;
-      } else if (config.attention === 'attn_msa2') {
-        // Shared-KV MQA (W_Q, W_O, single shared K/V) + lightweight 4:1 pooled block indexer
+      } else if (config.attention === 'attn_msa2' || config.attention === 'attn_sparse_mqa') {
+        // Shared-KV / Single-KV Sparse MQA (W_Q, W_O, 1 KV head) + sparse block indexer
         attentionTotal += 2.15 * d * d + 2 * d * dHead;
+      } else if (config.attention === 'attn_qsa') {
+        // Gated GQA + pooled sparse indexer
+        attentionTotal += 3.15 * d * d + 2 * d * (nKv * dHead);
       } else if (
         config.attention === 'attn_mla' ||
         config.attention === 'attn_mla_dsa' ||
@@ -456,8 +473,10 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
   const matmulFlops = 2 * activeNonEmbed * effectivePassRatio;
   const attnLayersCount = primaryCount + swaCount;
   const effAttnSpan =
-    config.attention === 'attn_msa2'
-      ? Math.min(dims.contextLength, 2048) // 128 blocks × 16 tokens
+    config.attention === 'attn_msa2' ||
+    config.attention === 'attn_sparse_mqa' ||
+    config.attention === 'attn_qsa'
+      ? Math.min(dims.contextLength, 2048) // sparse top-2,048 tokens / 128×16 blocks
       : config.attention === 'attn_mla_dsa' ||
           config.attention === 'attn_mla_dsa_loop' ||
           config.attention === 'attn_gated_mla' ||
@@ -697,6 +716,10 @@ export function computePhysics(config: ArchitectureConfig): PhysicsReport {
             ? `Differential signal−λ·noise attention over rank-4 factorized Tensor-Product KV cache (${formatKiB(kvKiBPerTokenBf16)}/tok)`
             : config.attention === 'attn_msa2'
               ? `4× key-pooled MSA2 indexer routes to 128×16 sparse blocks over shared-KV MQA (${formatKiB(kvKiBPerTokenBf16)}/tok)`
+              : config.attention === 'attn_sparse_mqa'
+                ? `DSA indexer selects top-2,048 positions over single-KV MQA (${formatKiB(kvKiBPerTokenBf16)}/tok incl. indexer keys)`
+                : config.attention === 'attn_qsa'
+                  ? `Qwen Sparse Attention (QSA) pairs pooled top-k indexing with sink-free gated GQA (${formatKiB(kvKiBPerTokenBf16)}/tok)`
             : config.attention === 'attn_mla' ||
                 config.attention === 'attn_mla_dsa' ||
                 config.attention === 'attn_gated_mla' ||

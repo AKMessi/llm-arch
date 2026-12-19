@@ -90,11 +90,14 @@ export const SimulationLab: React.FC<SimulationLabProps> = ({
     config.attention === 'attn_mla_dsa_loop' ||
     config.attention === 'attn_gated_mla' ||
     config.attention === 'attn_msa2' ||
+    config.attention === 'attn_sparse_mqa' ||
+    config.attention === 'attn_qsa' ||
     config.attention === 'attn_csa_hca';
   const isNoPe = config.position === 'pos_pure_nope';
   const isGatedAttn =
     config.attention === 'attn_gated_gqa' ||
     config.attention === 'attn_gated_mla' ||
+    config.attention === 'attn_qsa' ||
     config.attention === 'attn_difftpa';
 
   // Compute 16x16 attention / receptive field matrix reflecting exact equipped architecture
@@ -428,11 +431,11 @@ export const SimulationLab: React.FC<SimulationLabProps> = ({
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     { id: 'attn_gqa', label: 'GQA' },
-                    { id: 'attn_gated_gqa', label: 'Gated GQA' },
+                    { id: 'attn_qsa', label: 'Qwen QSA' },
                     { id: 'attn_gated_mla', label: 'Gated MLA' },
-                    { id: 'attn_difftpa', label: 'DiffTPA' },
+                    { id: 'attn_sparse_mqa', label: 'Sparse MQA' },
                     { id: 'hyb_swa', label: 'SWA Mix' },
-                    { id: 'hyb_deltanet', label: 'DeltaNet' },
+                    { id: 'hyb_deltaproduct', label: 'DeltaProduct' },
                     { id: 'hyb_mamba3', label: 'Mamba-3' },
                   ].map((item) => {
                     const comp = COMPONENT_MAP[item.id];

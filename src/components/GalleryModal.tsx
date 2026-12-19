@@ -34,6 +34,7 @@ const FEATURED_CONCEPTS = [
   'hybrid_attention',
   'gated_attention',
   'deepseek_sparse_attention',
+  'qwen_sparse_attention',
   'index_share',
   'attention_residuals',
   'mhc',
@@ -168,7 +169,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search MiniMax M4, Amazon Ergo, GigaChat 4, GLM-5.4, LongCat-2.5, Inkling 2, Olala, MLA…"
+                placeholder="Search Mistral 5, Qwen4, DeepSeek V4.1, Muse Glimmer 1.5, MiniMax M4, GLM-5.4…"
                 className="w-full pl-8 pr-3 py-1.5 rounded-md border text-[12px] focus:outline-none"
                 style={{
                   backgroundColor: 'var(--bg-panel)',

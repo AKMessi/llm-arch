@@ -29,7 +29,7 @@ export function matchGalleryModels(
   const isUserMamba = config.hybrid === 'hyb_mamba2' || config.hybrid === 'hyb_mamba3';
   const isUserHybrid = config.hybrid !== 'hyb_none' && config.hybrid !== 'hyb_swa';
 
-  const scored: SimilarityMatch[] = gallery.map((model) => {
+  const scored: { match: SimilarityMatch; unclampedScore: number }[] = gallery.map((model) => {
     const modelConcepts = new Set(model.concepts);
 
     // 1. Concept Jaccard similarity (weighted core architectural signature)
@@ -89,6 +89,8 @@ export function matchGalleryModels(
     else if (config.attention === 'attn_gated_mla' && /\bmla\b/.test(attnStr)) attnBonus = 0.1;
     else if (config.attention === 'attn_difftpa' && /difftpa|differential tensor-product/.test(attnStr)) attnBonus = 0.22;
     else if (config.attention === 'attn_msa2' && /msa2|minimax sparse attention 2/.test(attnStr)) attnBonus = 0.24;
+    else if (config.attention === 'attn_sparse_mqa' && /sparse multi-query|sparse mqa/.test(attnStr)) attnBonus = 0.2;
+    else if (config.attention === 'attn_qsa' && /qwen sparse attention|\bqsa\b/.test(attnStr)) attnBonus = 0.22;
     else if (config.attention === 'attn_mla' && /\bmla\b/.test(attnStr)) attnBonus = 0.12;
     else if (config.attention === 'attn_mla_dsa' && /sparse attention/.test(attnStr)) attnBonus = 0.15;
     else if (config.attention === 'attn_csa_hca' && /csa|hca/.test(attnStr)) attnBonus = 0.16;
@@ -104,6 +106,8 @@ export function matchGalleryModels(
       familyBonus += 0.14;
     } else if (config.hybrid === 'hyb_mamba2' && /mamba-2/.test(attnStr)) {
       familyBonus += 0.08;
+    } else if (config.hybrid === 'hyb_deltaproduct' && /deltaproduct/.test(attnStr)) {
+      familyBonus += 0.16;
     } else if (config.hybrid === 'hyb_deltanet' && /deltanet/.test(attnStr)) {
       familyBonus += 0.08;
     } else if (config.hybrid === 'hyb_kda' && /kimi delta|\bkda\b/.test(attnStr)) {
@@ -131,22 +135,29 @@ export function matchGalleryModels(
       scaleBonus = Math.max(0, 0.09 * (1 - logScaleDiff / 3.5));
     }
 
-    const rawScore = Math.min(
-      0.99,
-      conceptScore * 0.58 + familyBonus + attnBonus + kvBonus + scaleBonus
-    );
+    const unclampedScore = conceptScore * 0.58 + familyBonus + attnBonus + kvBonus + scaleBonus;
+    const rawScore = Math.min(0.99, unclampedScore);
     const score = Math.max(5, Math.round(rawScore * 100));
 
     return {
-      model,
-      score,
-      sharedConcepts: shared,
-      missingInUser,
-      extraInUser,
+      match: {
+        model,
+        score,
+        sharedConcepts: shared,
+        missingInUser,
+        extraInUser,
+      },
+      unclampedScore,
     };
   });
 
   return scored
-    .sort((a, b) => b.score - a.score || (b.model.date > a.model.date ? 1 : -1))
-    .slice(0, limit);
+    .sort(
+      (a, b) =>
+        b.match.score - a.match.score ||
+        b.unclampedScore - a.unclampedScore ||
+        (b.match.model.date > a.match.model.date ? 1 : -1)
+    )
+    .slice(0, limit)
+    .map((x) => x.match);
 }
